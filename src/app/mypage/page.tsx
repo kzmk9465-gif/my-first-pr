@@ -49,7 +49,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
 
   /* ───────── タブ①：入札中 ───────── */
   const activeNode = activeBids.length === 0 ? (
-    <p className="text-sm text-muted rounded-2xl border border-white/10 bg-[#182234] p-5 text-center">
+    <p className="text-sm text-muted rounded-2xl border border-white/10 bg-[#111A2B] p-5 text-center">
       いま入札中のロットはありません。<Link href="/auctions" className="text-accent-2 underline ml-1">会場で探す</Link>
     </p>
   ) : (
@@ -63,7 +63,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
         const leading = l.leader_id === user.id;
         const soon = new Date(l.ends_at).getTime() - Date.now() < HOUR;
         return (
-          <article key={l.id} className="rounded-2xl border border-white/10 bg-[#182234] p-3 flex gap-3">
+          <article key={l.id} className="rounded-2xl border border-white/10 bg-[#111A2B] p-3 flex gap-3">
             <Link href={`/auctions/${l.id}`} className="shrink-0">
               <div className="h-20 w-20 rounded-xl overflow-hidden bg-surface-2 border border-white/10 flex items-center justify-center">
                 {l.image_url ? (
@@ -112,7 +112,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
 
   /* ───────── タブ②：落札分 ───────── */
   const wonNode = orders.length === 0 ? (
-    <p className="text-sm text-muted rounded-2xl border border-white/10 bg-[#182234] p-5 text-center">
+    <p className="text-sm text-muted rounded-2xl border border-white/10 bg-[#111A2B] p-5 text-center">
       落札が確定すると、ここでお支払い・発送状況を管理できます。
     </p>
   ) : (
@@ -121,7 +121,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
         const total = o.price + o.shipping_fee;
         const badgeClass = o.status === "cancelled" ? "bg-white/10 text-muted border-white/15" : o.status === "completed" ? "bg-sky-500/20 text-sky-400 border-sky-500/30" : o.status === "awaiting_payment" ? "bg-rose-500/20 text-rose-400 border-rose-500/30" : "bg-accent/15 text-accent-2 border-accent/30";
         return (
-          <article key={o.listing_id} className="rounded-2xl border border-white/10 bg-[#182234] p-3 space-y-2.5">
+          <article key={o.listing_id} className="rounded-2xl border border-white/10 bg-[#111A2B] p-3 space-y-2.5">
             <div className="flex gap-3">
               <Link href={`/auctions/${o.listing_id}`} className="shrink-0">
                 <div className="h-16 w-16 rounded-xl overflow-hidden bg-surface-2 border border-white/10 flex items-center justify-center">
@@ -142,7 +142,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#101726] border border-white/5 px-3 py-2 text-xs space-y-1">
+            <div className="rounded-xl bg-[#0C1322] border border-white/5 px-3 py-2 text-xs space-y-1">
               <div className="flex justify-between"><span className="text-muted">落札価格</span><span className="font-mono tabular-nums">{yen(o.price)}</span></div>
               <div className="flex justify-between"><span className="text-muted">送料（{o.shipping_method === "cool" ? "クール便" : "常温便"}）</span><span className="font-mono tabular-nums">{yen(o.shipping_fee)}</span></div>
               <div className="flex justify-between border-t border-white/10 pt-1 mt-1"><span className="font-bold">お支払い合計</span><span className="font-mono tabular-nums font-bold text-accent-2 text-sm">{yen(total)}</span></div>
@@ -196,7 +196,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
 
   /* ───────── タブ③：お気に入り ───────── */
   const watchNode = favs.length === 0 ? (
-    <p className="text-sm text-muted rounded-2xl border border-white/10 bg-[#182234] p-5 text-center">
+    <p className="text-sm text-muted rounded-2xl border border-white/10 bg-[#111A2B] p-5 text-center">
       出品カードの♡からお気に入りに登録できます。
     </p>
   ) : (
@@ -221,7 +221,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
   return (
     <div className="space-y-6">
       {/* 会員ヘッダー */}
-      <section className="rounded-2xl border border-white/10 bg-[#182234] p-4 space-y-3">
+      <section className="rounded-2xl border border-white/10 bg-[#111A2B] p-4 space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
@@ -237,7 +237,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
           </div>
           <form action={logoutAction}><button className="btn btn-outline !py-1 text-xs whitespace-nowrap">ログアウト</button></form>
         </div>
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-[#101726] border border-white/5 px-3 py-2">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-[#0C1322] border border-white/5 px-3 py-2">
           <div className="text-xs">
             <span className="text-muted">会員ランク </span>
             <span className="font-bold text-accent-2">{rank.rank.name}</span>

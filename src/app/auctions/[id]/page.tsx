@@ -111,7 +111,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           </div>
 
           {/* 個体スペック表 */}
-          <div className="rounded-2xl border border-white/10 p-4 text-sm" style={{ background: "#101726" }}>
+          <div className="rounded-2xl border border-white/10 p-4 text-sm" style={{ background: "#0C1322" }}>
             <h2 className="font-bold text-accent-2 mb-2">個体スペック</h2>
             <dl className="grid grid-cols-[6rem_1fr] gap-y-1.5">
               {l.variety && (<><dt className="text-muted">品種</dt><dd>{l.variety}</dd></>)}
@@ -126,7 +126,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           </div>
 
           {/* 発送・補償アコーディオン */}
-          <details className="rounded-2xl border border-white/10 overflow-hidden" style={{ background: "#101726" }}>
+          <details className="rounded-2xl border border-white/10 overflow-hidden" style={{ background: "#0C1322" }}>
             <summary className="cursor-pointer px-4 py-3 text-sm font-bold text-accent-2">発送方法・送料／死着補償について</summary>
             <div className="px-4 pb-4 text-sm text-muted space-y-2">
               <p><b className="text-foreground">発送方法</b>：{l.shipping_method === "cool" ? "クール便" : "常温便"}（発泡スチロール＋酸素パッキング）。送料 {yen(l.shipping_fee)}（落札者負担）。生体の状態・気象により発送日を調整する場合があります。</p>
@@ -153,7 +153,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
 
         {/* 右：入札パネル（PCでは追従） */}
         <div className="space-y-4 lg:sticky lg:top-20" id="bid">
-          <div className="card !bg-[#182234] p-5 space-y-3 shadow-xl">
+          <div className="card !bg-[#111A2B] p-5 space-y-3 shadow-xl">
             <LiveBoard listingId={l.id} initial={liveInit} open={open} myUserId={user?.id ?? null} />
 
             {sp.error && <p className="text-danger text-sm border border-danger/40 rounded p-2">{sp.error}</p>}

@@ -41,10 +41,10 @@ export default function BidBox({ listingId, base, increment, currentPrice, iAmTo
           name="amount" type="number" inputMode="numeric" min={floor} step={1} required
           value={Number.isFinite(amount) ? amount : ""}
           onChange={(e) => setAmount(parseInt(e.target.value, 10))}
-          className="input mt-1 text-xl font-mono tabular-nums !bg-[#080C14] !border-white/20"
+          className="input mt-1 text-xl font-mono tabular-nums !bg-[#06080F] !border-white/20"
         />
       </label>
-      <button className="btn w-full text-lg !py-3 shadow-[0_0_20px_rgba(0,240,255,0.4)]">入札内容を確認する</button>
+      <button className="btn w-full text-lg !py-3 shadow-[0_0_20px_rgba(201,169,97,0.4)]">入札内容を確認する</button>
     </form>
   );
 }

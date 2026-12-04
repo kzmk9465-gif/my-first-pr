@@ -22,8 +22,8 @@ export default function MyTabs({ tabs, initial }: { tabs: TabDef[]; initial?: st
                 aria-pressed={on}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-sm font-bold transition ${
                   on
-                    ? "bg-accent/15 text-accent-2 border-accent/45 shadow-[0_0_18px_-6px_rgba(0,240,255,0.5)]"
-                    : "bg-[#182234] text-muted border-white/10 hover:text-foreground"
+                    ? "bg-accent/15 text-accent-2 border-accent/45 shadow-[0_0_18px_-6px_rgba(201,169,97,0.5)]"
+                    : "bg-[#111A2B] text-muted border-white/10 hover:text-foreground"
                 }`}
               >
                 <span className="truncate">{t.label}</span>

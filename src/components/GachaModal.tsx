@@ -5,11 +5,12 @@ import type { DrawResult, Rarity } from "@/lib/oripa";
 
 const RANK: Record<Rarity, number> = { S: 4, A: 3, B: 2, C: 1 };
 const LABEL: Record<Rarity, string> = { S: "S賞", A: "A賞", B: "B賞", C: "C賞" };
+/* 新デザインの配色（金を基調）: S=明るい金 A=金 B=銀 C=灰 */
 const HUES: Record<Rarity, [string, string]> = {
-  S: ["#FFE08A", "#FF6FB0"],
-  A: ["#FFD36E", "#FFB347"],
-  B: ["#7DF9FF", "#0284C7"],
-  C: ["#64748B", "#334155"],
+  S: ["#E6CF8C", "#A9883F"],
+  A: ["#C9A961", "#7A6230"],
+  B: ["#D7DCE6", "#6B7484"],
+  C: ["#8E97A8", "#3B4252"],
 };
 const yen = (n: number) => `${n.toLocaleString("ja-JP")} 円`;
 
@@ -72,7 +73,7 @@ export default function GachaModal({ pkgName, drawCount, drawId, results, left, 
       style={{ paddingTop: "max(1rem, env(safe-area-inset-top,0px))", paddingBottom: "max(1rem, env(safe-area-inset-bottom,0px))" }}
       role="dialog" aria-modal="true" aria-label="くじ抽選">
       {/* 水底の背景 */}
-      <div className="absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 30%, #0b1530, #05080f 70%)" }} />
+      <div className="absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 30%, #121B30, #06080F 70%)" }} />
       <button aria-label="閉じる" onClick={onClose}
         className="absolute z-10 h-9 w-9 rounded-full border border-white/15 text-muted hover:text-foreground bg-black/40"
         style={{ top: "max(.75rem, env(safe-area-inset-top,0px))", right: "max(.75rem, env(safe-area-inset-right,0px))" }}>✕</button>
@@ -89,28 +90,28 @@ export default function GachaModal({ pkgName, drawCount, drawId, results, left, 
           </div>
         ) : (
           <div className="anim-in">
-            <p className="text-xs tracking-[0.3em] text-muted">RESULT</p>
-            <h2 className="text-xl font-black mb-3" style={{ color: c1 }}>当選結果</h2>
+            <p className="eyebrow">RESULT</p>
+            <h2 className="font-display text-2xl font-bold tracking-[0.08em] mb-3" style={{ color: c1 }}>当選結果</h2>
             <div className={`grid gap-2.5 ${results.length > 1 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 max-w-xs mx-auto"} max-h-[46vh] overflow-y-auto px-0.5 py-1`}>
               {results.map((r, i) => <ResultCard key={r.id} r={r} delay={i * 0.06} single={results.length === 1} />)}
             </div>
 
             {error && <p className="text-danger text-sm mt-2">{error}</p>}
 
-            <div className="mt-3 grid gap-2">
-              <button type="button" onClick={() => { setEnded(false); setStep("cinema"); }} className="btn btn-outline w-full !py-2.5">🎬 もう一度演出を見る（{LABEL[bestResult.rarity]}）</button>
+            <div className="mt-4 grid gap-2.5">
               {unshipped > 0 ? (
-                <button onClick={onShip} disabled={busy} className="btn w-full !py-2.5">🚚 当選品を発送依頼する（{unshipped}点{choosable > 0 ? "・選べる賞を除く" : ""}）</button>
+                <button onClick={onShip} disabled={busy} className="btn btn-gold w-full">🚚 当選品を発送依頼する（{unshipped}点{choosable > 0 ? "・選べる賞を除く" : ""}）</button>
               ) : requested > 0 ? (
-                <p className="text-sm text-accent-2 border border-accent/30 rounded-xl p-2">🚚 発送依頼を受け付けました（{requested}点）。発送までお待ちください。</p>
+                <p className="text-sm text-accent-2 border rounded-[12px] p-2.5" style={{ borderColor: "rgba(201,169,97,.45)", background: "rgba(201,169,97,.08)" }}>🚚 発送依頼を受け付けました（{requested}点）。発送までお待ちください。</p>
               ) : null}
               {choosable > 0 && (
-                <p className="text-sm text-accent-2 border border-accent/30 rounded-xl p-2 text-left">🎁 選べる賞が{choosable}点あります。とじた後、ページ下の「発送依頼がまだの当選品」でどれにするか（メダカかエサかなど）を選んでから発送依頼してください。</p>
+                <p className="text-sm text-accent-2 border rounded-[12px] p-2.5 text-left" style={{ borderColor: "rgba(201,169,97,.45)", background: "rgba(201,169,97,.08)" }}>🎁 選べる賞が{choosable}点あります。とじた後、ページ下の「発送依頼がまだの当選品」でどれにするか（メダカかエサかなど）を選んでから発送依頼してください。</p>
               )}
-              {left > 0 && <button onClick={onAgain} disabled={busy} className="btn btn-outline w-full !py-2">続けて引く（この注文の残り {left} 口）</button>}
+              {left > 0 && <button onClick={onAgain} disabled={busy} className="btn btn-ghost w-full">続けて引く（この注文の残り {left} 口）</button>}
+              <button type="button" onClick={() => { setEnded(false); setStep("cinema"); }} className="btn btn-ghost btn-sm w-full">🎬 もう一度演出を見る（{LABEL[bestResult.rarity]}）</button>
               <button onClick={onClose} className="text-xs text-muted underline mt-0.5">とじる</button>
             </div>
-            <p className="mt-2 text-[10px] text-muted">当選品は後からマイページ／播州くじのページでも発送依頼できます（当選から30日以内）。</p>
+            <p className="mt-3 text-[11px] text-muted">当選品は後からマイページ／播州くじのページでも発送依頼できます（当選から30日以内）。</p>
           </div>
         )}
       </div>
@@ -122,18 +123,18 @@ function ResultCard({ r, delay, single }: { r: DrawResult; delay: number; single
   const [c1, c2] = HUES[r.rarity];
   const shipped = r.status !== "won";
   return (
-    <div className={`anim-reveal rounded-xl border overflow-hidden text-left rank-${r.rarity}`}
-      style={{ animationDelay: `${delay}s`, borderColor: r.rarity === "S" || r.rarity === "A" ? c1 : "rgba(255,255,255,.12)", background: "#101726" }}>
+    <div className={`anim-reveal rounded-[14px] border overflow-hidden text-left rank-${r.rarity}`}
+      style={{ animationDelay: `${delay}s`, borderColor: r.rarity === "S" || r.rarity === "A" ? c1 : "rgba(255,255,255,.12)", background: "#111A2B" }}>
       <div className={`relative ${single ? "aspect-[4/3]" : "aspect-square"} flex items-center justify-center overflow-hidden`}
-        style={{ background: r.imageUrl ? `url(${r.imageUrl}) center/cover` : `radial-gradient(circle at 40% 30%, ${c2}, ${c1} 70%, #06121f)` }}>
+        style={{ background: r.imageUrl ? `url(${r.imageUrl}) center/cover` : `radial-gradient(circle at 40% 30%, ${c2}, ${c1} 70%, #06080F)` }}>
         <span className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%)", animation: "oripa-sheen 2.4s ease-in-out infinite", animationDelay: `${delay}s` }} />
-        {!r.imageUrl && <span className="relative font-black text-white/90" style={{ fontSize: single ? "2rem" : "1.2rem", textShadow: "0 2px 12px rgba(0,0,0,.5)" }}>{LABEL[r.rarity]}</span>}
-        <span className="absolute top-1 left-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full tnum"
-          style={{ color: "#05121f", background: c1 }}>{LABEL[r.rarity]}</span>
+        {!r.imageUrl && <span className="relative font-display font-bold text-white/90" style={{ fontSize: single ? "2rem" : "1.2rem", letterSpacing: ".1em", textShadow: "0 2px 12px rgba(0,0,0,.5)" }}>{LABEL[r.rarity]}</span>}
+        <span className="absolute top-1.5 left-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full num"
+          style={{ color: "#140F05", background: c1 }}>{LABEL[r.rarity]}</span>
       </div>
-      <div className="p-2">
+      <div className="p-2.5">
         <div className={`font-bold leading-snug ${single ? "text-sm" : "text-[11px]"} line-clamp-2`}>{r.name}</div>
-        <div className="text-[10px] text-muted mt-0.5">参考価格 <span className="tnum">{yen(r.refPrice)}</span></div>
+        <div className="text-[10px] text-muted mt-0.5">参考価格 <span className="num">{yen(r.refPrice)}</span></div>
         {r.options.length > 0 && !shipped && <div className="text-[10px] mt-0.5 text-accent-2">🎁 選べる賞: {r.options.join("／")}</div>}
         {shipped && <div className="text-[10px] mt-0.5 text-accent-2">🚚 発送依頼済み</div>}
       </div>

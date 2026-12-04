@@ -26,7 +26,7 @@ export default function Gallery({ images, title, silhouette = false, videoId = n
         {sel === "video" && videoId ? (
           <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1&modestbranding=1&autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1`} title="遊泳動画" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
         ) : !hasMedia ? (
-          <div className="h-full w-full flex items-center justify-center text-muted text-sm" style={{ background: "radial-gradient(circle at 50% 35%, rgba(0,240,255,0.08), transparent 60%)" }}>画像なし</div>
+          <div className="h-full w-full flex items-center justify-center text-muted text-sm" style={{ background: "radial-gradient(circle at 50% 35%, rgba(201,169,97,0.08), transparent 60%)" }}>画像なし</div>
         ) : images.length > 0 ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={images[typeof sel === "number" ? sel : 0]} alt={silhouette ? "千両箱（シルエット）" : `${title}`} className="h-full w-full object-contain" style={imgStyle} />

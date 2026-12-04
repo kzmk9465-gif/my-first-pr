@@ -36,12 +36,12 @@ export default async function AuctionsPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-5">
-      <div className="text-center">
-        <div className="text-[10px] tracking-[0.4em] text-muted">{siteConfig.tagline}</div>
-        <h1 className="text-2xl font-black text-accent-2 tracking-widest">オークション一覧</h1>
+      <div className="sec-head pt-2">
+        <h1><small>BANSHU ICHI ・ {siteConfig.tagline}</small>競市（オークション）</h1>
+        <Link href="/guide">使い方</Link>
       </div>
 
-      <div className="flex border-b border-accent/20">
+      <div className="flex border-b border-white/10">
         <Link href={q({ tab: "open", end: undefined })} className={`tab ${tab === "open" ? "tab-active" : ""}`}>開催中</Link>
         <Link href={q({ tab: "ended", end: undefined })} className={`tab ${tab === "ended" ? "tab-active" : ""}`}>終了分</Link>
       </div>
@@ -50,8 +50,8 @@ export default async function AuctionsPage({ searchParams }: { searchParams: Pro
         {tab === "ended" && <input type="hidden" name="tab" value="ended" />}
         {sort !== "ending" && <input type="hidden" name="sort" value={sort} />}
         <input name="q" defaultValue={keyword} placeholder="品種名・出品者で検索" className="input" />
-        <button className="btn btn-outline whitespace-nowrap">検索</button>
-        {keyword && <Link href={q_clear} className="btn btn-outline whitespace-nowrap">解除</Link>}
+        <button className="btn btn-ghost btn-sm whitespace-nowrap">検索</button>
+        {keyword && <Link href={q_clear} className="btn btn-ghost btn-sm whitespace-nowrap">解除</Link>}
       </form>
 
       <div className="flex flex-wrap gap-2 text-xs">
@@ -84,16 +84,16 @@ export default async function AuctionsPage({ searchParams }: { searchParams: Pro
       {items.length === 0 ? (
         <div className="card p-10 text-center text-muted">該当する出品はありません。</div>
       ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-[22px]">
           {items.map((l) => <ListingCard key={l.id} l={heated.has(l.id) ? { ...l, hot: 1 } : l} fav={favs.has(l.id)} back={q({ page: String(page) })} />)}
         </div>
       )}
 
       {pages > 1 && (
         <div className="flex justify-center gap-2 text-sm">
-          {page > 1 && <Link className="btn btn-outline" href={q({ page: String(page - 1) })}>← 前へ</Link>}
+          {page > 1 && <Link className="btn btn-ghost btn-sm" href={q({ page: String(page - 1) })}>← 前へ</Link>}
           <span className="self-center text-muted">{page} / {pages}</span>
-          {page < pages && <Link className="btn btn-outline" href={q({ page: String(page + 1) })}>もっと見る →</Link>}
+          {page < pages && <Link className="btn btn-ghost btn-sm" href={q({ page: String(page + 1) })}>もっと見る →</Link>}
         </div>
       )}
     </div>

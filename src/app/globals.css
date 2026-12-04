@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  /* カラーパレット「水鏡・月白」(Gemini提案) 発光シアン×プレステージブルー×ネオンローズ */
-  --background: #080C14;     /* 水底の深藍黒 */
-  --bg-2: #0F172A;           /* 水面に月明かり（藍鉄） */
-  --surface: #182234;        /* 出品カード面（深水色） */
-  --surface-2: #101726;      /* 詳細表・入札履歴・枠 */
-  --foreground: #F8FAFC;     /* クリスタルホワイト */
-  --muted: #94A3B8;          /* 補助テキスト */
-  --accent: #00F0FF;         /* 主役：ルミナスシアン（価格・主ボタン） */
-  --accent-2: #7DF9FF;       /* アイシーな輝き（最高額・見出し・ホバー） */
-  --accent-deep: #0284C7;    /* 水深のディープブルー（影・枠） */
-  --seal: #0284C7;           /* 印章の縁（水深ブルー） */
-  --urgent: #FF3875;         /* ネオンローズ（ラストコール） */
-  --danger: #FB7185;         /* エラー */
-  --ok: #60A5FA;             /* プレステージブルー（認証・安心） */
+  /* 新デザイン(2026-11-28 デザイン案・12/4 社長GO): 夜の水底の黒〜深藍 × 控えめな金。写真を主役にした店 */
+  --background: #06080F;     /* 夜の水底 */
+  --bg-2: #0B1222;           /* 深い藍 */
+  --surface: #111A2B;        /* カード面 */
+  --surface-2: #0C1322;      /* 細目の面 */
+  --foreground: #F3EFE6;     /* 温かみのある白 */
+  --muted: #A6ABB8;          /* 補助文字 */
+  --accent: #C9A961;         /* 控えめな金（主ボタン・線） */
+  --accent-2: #E6CF8C;       /* 明るい金（見出し・価格） */
+  --accent-deep: #A9883F;    /* 深い金（影・枠） */
+  --seal: #C9A961;           /* 印章の縁 */
+  --urgent: #E4573D;         /* 終了間際・残りわずか */
+  --danger: #F08A7A;         /* エラー */
+  --ok: #8FB5E6;             /* 認証・安心（落ち着いた青） */
   --line: #06c755;           /* LINE */
-  --hair: rgba(125, 249, 255, 0.2);  /* 白藍の細線 */
+  --hair: rgba(201, 169, 97, 0.28);  /* 金の細線 */
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
 }
 
 @theme inline {
@@ -33,6 +35,8 @@
   --color-danger: var(--danger);
   --color-ok: var(--ok);
   --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
 html { color-scheme: dark; }
@@ -40,25 +44,19 @@ html { color-scheme: dark; }
 body {
   min-height: 100vh;
   color: var(--foreground);
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Shippori Mincho", serif;
-  /* 奥行きのある背景：上に金のほのかな光、全体に藍墨のグラデーション */
-  background:
-    radial-gradient(1200px 520px at 50% -140px, rgba(0,240,255,0.10), transparent 60%),
-    radial-gradient(900px 600px at 85% 8%, rgba(60,86,170,0.10), transparent 55%),
-    linear-gradient(180deg, var(--bg-2) 0%, var(--background) 42%, var(--background) 100%);
-  background-attachment: fixed;
+  background: var(--background);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-/* 和紙のような極薄のテクスチャ（麻の葉を思わせる細かな斜線） */
+/* iOS のノッチ上を背景色で埋める */
 body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 22px);
-  opacity: 0.5;
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--background); pointer-events: none;
 }
 
-::selection { background: rgba(125,249,255,0.3); color: #fff; }
+::selection { background: rgba(201,169,97,0.35); color: #fff; }
 
 /* スクロールバー */
 * { scrollbar-width: thin; scrollbar-color: var(--accent-deep) transparent; }
@@ -66,78 +64,176 @@ body::before {
 *::-webkit-scrollbar-thumb { background: var(--accent-deep); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
 
 /* ---- 見出し・装飾 ---- */
-.text-accent-2 { letter-spacing: 0.01em; }
+.font-display { font-family: var(--font-display); }
+.num, .tnum { font-variant-numeric: tabular-nums; }
+.tnum { font-family: var(--font-body); }
+.eyebrow { font-size: 12px; letter-spacing: .28em; color: var(--accent); text-transform: uppercase; }
 /* 金の細い区切り線 */
 .hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--hair) 20%, var(--hair) 80%, transparent); }
+/* セクション見出し（BANSHU KUJI ／ 開催中のくじ） */
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.sec-head h1, .sec-head h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 0; letter-spacing: .08em; line-height: 1.3; }
+.sec-head h1 small, .sec-head h2 small { display: block; font-family: var(--font-body); font-size: 11px; letter-spacing: .28em; color: var(--accent); margin-bottom: 4px; }
+.sec-head a { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.sec-head a:hover { color: var(--foreground); }
 
 /* ---- カード ---- */
 .card {
   position: relative;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.015), transparent 40%),
-    linear-gradient(180deg, var(--surface), #0f1626);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 0.85rem;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.04) inset;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px -28px rgba(0,0,0,0.9);
 }
 
 /* ---- ボタン ---- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  padding: .58rem 1.1rem; border-radius: .55rem; font-weight: 800; letter-spacing: .02em;
-  color: #080C14;
-  background: linear-gradient(180deg, var(--accent-2), var(--accent) 55%, #0284C7);
-  box-shadow: 0 0 15px rgba(0,240,255,0.3), 0 1px 0 rgba(255,255,255,0.45) inset;
-  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  padding: 14px 22px; border-radius: 10px; font-weight: 700; font-size: 16px; letter-spacing: .04em;
+  border: 1px solid transparent; cursor: pointer;
+  color: #140F05;
+  background: linear-gradient(180deg, #E6CF8C, #C9A961 60%, #A9883F);
+  box-shadow: 0 8px 24px -12px rgba(201,169,97,.7);
+  transition: transform .12s ease, filter .12s ease;
 }
-.btn:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 0 22px rgba(0,240,255,0.5), 0 1px 0 rgba(255,255,255,0.5) inset; }
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.3); transform: none; box-shadow: none; }
-.btn-outline {
-  background: transparent; color: var(--accent-2); border: 1px solid var(--accent);
-  box-shadow: none;
+.btn-gold { color: #140F05; background: linear-gradient(180deg, #E6CF8C, #C9A961 60%, #A9883F); box-shadow: 0 8px 24px -12px rgba(201,169,97,.7); }
+.btn-outline, .btn-ghost {
+  background: rgba(255,255,255,.04); color: var(--foreground); border-color: rgba(255,255,255,.28); box-shadow: none;
 }
-.btn-outline:hover { background: rgba(0,240,255,0.1); }
+.btn-outline:hover, .btn-ghost:hover { background: rgba(255,255,255,.08); }
+.btn-sm { padding: 8px 14px; font-size: 13px; }
 .btn-line { background: var(--line); color: #fff; box-shadow: 0 8px 18px -10px rgba(6,199,85,0.6); }
 .btn-line:hover { filter: brightness(1.05); }
 
 /* ---- 入力 ---- */
 .input {
-  width: 100%; padding: .58rem .8rem; border-radius: .55rem;
-  background: #0b1122; border: 1px solid rgba(255,255,255,.1); color: var(--foreground);
+  width: 100%; padding: .62rem .85rem; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid rgba(255,255,255,.14); color: var(--foreground);
   transition: border-color .12s, box-shadow .12s;
 }
-.input::placeholder { color: #697089; }
-.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,240,255,0.22); }
+.input::placeholder { color: #6e7382; }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,169,97,0.22); }
 
 /* ---- バッジ ---- */
 .badge {
   display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .72rem; line-height: 1.5;
   border: 1px solid rgba(255,255,255,.16); color: var(--muted); background: rgba(255,255,255,0.02);
 }
-.badge-ok { color: #7cb0ff; border-color: rgba(96,165,250,.22); background: rgba(96,165,250,0.10); }
-.badge-hot { color: #ff6f9c; border-color: rgba(255,56,117,.5); background: rgba(255,56,117,0.08); }
-.badge-star { color: #042430; border-color: transparent; background: linear-gradient(180deg, var(--accent-2), var(--accent)); font-weight: 700; }
+.badge-ok { color: var(--ok); border-color: rgba(143,181,230,.3); background: rgba(143,181,230,0.10); }
+.badge-hot { color: #F0937F; border-color: rgba(228,87,61,.5); background: rgba(228,87,61,0.10); }
+.badge-star { color: #140F05; border-color: transparent; background: linear-gradient(180deg, var(--accent-2), var(--accent)); font-weight: 700; }
 
-/* 緊急（終了間際・残りわずか）。暖色の朱橙で行動を促す。使いすぎ注意（全体の1割未満） */
+/* 緊急（終了間際・残りわずか）。使いすぎ注意（全体の1割未満） */
 .text-urgent { color: var(--urgent); }
-.badge-urgent { color: #fff; border-color: transparent; background: linear-gradient(180deg, #f0693f, var(--urgent)); font-weight: 700; }
-/* 価格の焦点：黄金比で見出しより大きく、ほのかに発光 */
-.price-focus { color: var(--accent-2); font-weight: 800; letter-spacing: .01em; text-shadow: 0 0 18px rgba(125,249,255,0.3);
-  font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Noto Sans Mono", monospace; font-variant-numeric: tabular-nums; }
-.tnum { font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Noto Sans Mono", monospace; font-variant-numeric: tabular-nums; }
+.badge-urgent { color: #fff; border-color: transparent; background: linear-gradient(180deg, #F07A5A, var(--urgent)); font-weight: 700; }
+/* 価格の焦点：明朝の金 */
+.price-focus { font-family: var(--font-display); color: var(--accent-2); font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
 /* ---- タブ ---- */
 .tab { padding: .55rem 1.1rem; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 700; transition: color .12s; }
 .tab:hover { color: var(--foreground); }
-.tab-active { color: var(--accent-2); border-bottom-color: var(--accent); text-shadow: 0 0 18px rgba(125,249,255,0.4); }
+.tab-active { color: var(--foreground); border-bottom-color: var(--accent); }
+
+/* ---- トップ：ヒーロー・信頼の帯 ---- */
+.hero { position: relative; overflow: hidden; background: var(--bg-2); }
+.hero .photo { position: relative; aspect-ratio: 4 / 5; max-height: 78vh; overflow: hidden; }
+/* 写真が入るまでの仮：深い藍の面に、水面の光を思わせるグラデーション（生成画像・ダミー写真は使わない） */
+.hero .placeholder {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 45% at 70% 28%, rgba(201,169,97,.22), transparent 70%),
+    radial-gradient(40% 30% at 25% 55%, rgba(230,207,140,.10), transparent 70%),
+    linear-gradient(180deg, #121B30 0%, #0B1222 55%, #06080F 100%);
+}
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,8,15,.15) 0%, rgba(6,8,15,0) 30%, rgba(6,8,15,.55) 62%, rgba(6,8,15,.96) 100%); }
+.hero .copy { position: absolute; inset: auto 0 0 0; padding: 0 16px 22px; }
+.hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 8.6vw, 54px); line-height: 1.25; margin: 6px 0 8px; letter-spacing: .04em; text-wrap: balance; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+.hero p { margin: 0 0 16px; font-size: 15px; color: #D9D5CB; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta .btn { flex: 1 1 160px; }
+.trust { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: var(--bg-2); }
+.trust .inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 16px; font-size: 12px; color: var(--muted); text-align: center; letter-spacing: .02em; }
+.trust b { display: block; color: var(--foreground); font-weight: 700; font-size: 13px; }
+@media (min-width: 720px) {
+  .hero .photo { aspect-ratio: 16 / 7; max-height: 560px; }
+  .hero .copy { padding: 0 28px 40px; }
+  .hero h1 { font-size: 56px; }
+  .cta .btn { flex: 0 0 auto; min-width: 220px; }
+  .trust .inner { font-size: 13px; }
+}
+
+/* ---- 競市の帯 ---- */
+.ichi { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: var(--bg-2); }
+.ichi .inner { display: grid; gap: 14px; padding: 26px 16px 30px; }
+.ichi h2 { font-family: var(--font-display); font-size: 22px; margin: 0; letter-spacing: .08em; }
+.ichi p { margin: 0; color: var(--muted); font-size: 14px; max-width: 36em; }
+@media (min-width: 720px) { .ichi .inner { grid-template-columns: 1fr auto; align-items: center; padding-inline: 28px; } }
+
+/* ---- 播州くじ カード ---- */
+.kuji { background: var(--surface); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(0,0,0,.9); display: flex; flex-direction: column; }
+.kuji .photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
+.kuji .photo img { width: 100%; height: 100%; object-fit: cover; }
+/* 目玉の写真が入るまでの仮の面 */
+.kuji .photo .placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; letter-spacing: .2em;
+  background: radial-gradient(70% 60% at 65% 30%, rgba(201,169,97,.16), transparent 70%), linear-gradient(180deg, #152038, #0B1222 70%, #06080F); }
+.kuji .photo .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 40%, rgba(6,8,15,.82) 100%); }
+.kuji .tag { position: absolute; left: 14px; bottom: 12px; right: 14px; display: flex; flex-direction: column; gap: 2px; }
+.kuji .tag .rank { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .22em; color: var(--accent-2); }
+.kuji .tag .rank i { width: 18px; height: 1px; background: var(--accent); }
+.kuji .tag .name { font-family: var(--font-display); font-size: 16px; font-weight: 700; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+.kuji .left { position: absolute; top: 12px; right: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(6,8,15,.72); border: 1px solid rgba(255,255,255,.14); font-size: 12px; color: var(--foreground); backdrop-filter: blur(6px); }
+.kuji .left b { color: var(--accent-2); font-size: 14px; }
+.kuji .soldout { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.6); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: .2em; }
+.kuji .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.kuji h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 0; line-height: 1.3; letter-spacing: .04em; }
+.kuji .sub { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.kuji .price { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.kuji .price .yen { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--accent-2); line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.kuji .price .yen small { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 6px; letter-spacing: 0; }
+.kuji .price .yen span { font-size: 18px; margin-left: 2px; }
+.kuji .meter { height: 4px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.kuji .meter i { display: block; height: 100%; background: linear-gradient(90deg, #A9883F, #E6CF8C); transition: width .3s; }
+.kuji .cond { font-size: 12.5px; color: var(--muted); line-height: 1.6; min-width: 0; }
+.kuji .cond b { color: var(--foreground); font-weight: 500; }
+.kuji .btn-gold { width: 100%; font-size: 17px; padding: 16px; }
+.kuji .prizes { display: grid; gap: 0; margin: 2px 0 0; padding: 0; list-style: none; }
+.kuji .prize { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.kuji .prize:first-child { border-top: 0; }
+.kuji .prize img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); }
+.kuji .prize .ph { width: 64px; height: 64px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.22); display: grid; place-items: center; font-size: 10px; color: var(--muted); text-align: center; line-height: 1.3; }
+.kuji .prize .t { font-size: 14.5px; font-weight: 500; line-height: 1.45; min-width: 0; }
+.kuji .prize .t small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.kuji .prize .t .opt { color: var(--accent-2); }
+.kuji .prize .n { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.kuji .prize .n b { color: var(--foreground); font-size: 16px; font-weight: 700; }
+.kuji .foot { font-size: 12px; color: var(--muted); margin: 0; }
+.kuji details { border-top: 1px solid rgba(255,255,255,.07); padding-top: 10px; font-size: 13px; color: var(--muted); }
+.kuji details summary { cursor: pointer; color: var(--foreground); font-weight: 500; list-style: none; display: flex; justify-content: space-between; }
+.kuji details summary::-webkit-details-marker { display: none; }
+.kuji details summary::after { content: "＋"; color: var(--accent); }
+.kuji details[open] summary::after { content: "−"; }
+.kuji details p { margin: 8px 0 0; }
+/* 「引ける口があります」など、カード内の金縁の囲み */
+.kuji .note-gold { border: 1px solid rgba(201,169,97,.5); background: rgba(201,169,97,.08); border-radius: 12px; padding: 10px 12px; }
+.ghost { border: 1px dashed rgba(255,255,255,.14); border-radius: 18px; display: grid; place-items: center; color: var(--muted); font-size: 13px; min-height: 180px; text-align: center; padding: 20px; }
+
+/* 賞のチップ（S/A/B/C） */
+.chip { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; padding: 2px 8px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; border: 1px solid; line-height: 1.5; }
+.chip.S { color: #140F05; background: linear-gradient(180deg, #E6CF8C, #C9A961); border-color: transparent; }
+.chip.A { color: var(--accent-2); border-color: var(--accent); }
+.chip.B { color: #D7DCE6; border-color: rgba(215,220,230,.5); }
+.chip.C { color: var(--muted); border-color: rgba(166,171,184,.4); }
 
 /* ---- 播州くじ（オリパ）演出 ---- */
-/* レアリティ配色トークン */
-.rank-S { --rk:#FFE08A; --rk2:#FF6FB0; --rk3:#7DF9FF; }
-.rank-A { --rk:#FFD36E; --rk2:#FFB347; --rk3:#FFE08A; }
-.rank-B { --rk:#7DF9FF; --rk2:#00F0FF; --rk3:#0284C7; }
-.rank-C { --rk:#94A3B8; --rk2:#64748B; --rk3:#475569; }
+/* レアリティ配色トークン（金を基調に、S=金 A=淡い金 B=銀 C=灰） */
+.rank-S { --rk:#E6CF8C; --rk2:#C9A961; --rk3:#F3EFE6; }
+.rank-A { --rk:#E6CF8C; --rk2:#A9883F; --rk3:#E6CF8C; }
+.rank-B { --rk:#D7DCE6; --rk2:#8E97A8; --rk3:#A6ABB8; }
+.rank-C { --rk:#A6ABB8; --rk2:#64748B; --rk3:#475569; }
 
 @keyframes oripa-float { 0%,100%{ transform:translateY(-6px) } 50%{ transform:translateY(6px) } }
 @keyframes oripa-pulse { 0%,100%{ opacity:.55; transform:scale(1) } 50%{ opacity:1; transform:scale(1.06) } }
@@ -158,4 +254,5 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
   .anim-float,.anim-pulse,.anim-rise,.anim-hue,.anim-reveal,.anim-in { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+  .btn { transition: none; }
 }
