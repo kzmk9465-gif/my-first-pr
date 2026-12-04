@@ -31,7 +31,6 @@ export default function TokushohoPage() {
           ))}
         </tbody>
       </table>
-      <p className="text-xs text-muted">※ 所在地・電話番号などは環境変数（LEGAL_*）で設定します。</p>
     </article>
   );
 }
