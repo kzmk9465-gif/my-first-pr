@@ -89,7 +89,8 @@ body::before {
 /* ---- ボタン ---- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4em;
-  padding: 14px 22px; border-radius: 10px; font-weight: 700; font-size: 16px; letter-spacing: .04em;
+  padding: 14px 22px; border-radius: 10px; font-weight: 700; letter-spacing: .04em;
+  /* font-size はここで決めない（既存ページの text-xs/text-sm 指定を生かす。見本の16pxは本文サイズの継承で同じになる） */
   border: 1px solid transparent; cursor: pointer;
   color: #140F05;
   background: linear-gradient(180deg, #E6CF8C, #C9A961 60%, #A9883F);

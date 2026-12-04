@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#06080F", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#06080F" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
@@ -42,12 +42,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-screen flex flex-col">
         <header className="sticky top-0 z-40 backdrop-blur-[10px] bg-[rgba(6,8,15,.82)] border-b border-white/[.06]">
           <nav className="mx-auto max-w-[1040px] px-4 h-[60px] flex items-center justify-between gap-3">
-            <Link href="/" className="flex items-baseline gap-2.5 group min-w-0">
+            <Link href="/" className="flex items-baseline gap-2.5 group shrink-0">
               <Seal size={26} className="self-center shrink-0 opacity-90 transition-transform group-hover:scale-105" />
               <span className="font-display font-extrabold text-[20px] sm:text-[22px] tracking-[0.1em] sm:tracking-[0.14em] text-foreground whitespace-nowrap">{siteConfig.auctionName}</span>
               <span className="hidden sm:inline text-[10px] tracking-[0.3em] text-accent whitespace-nowrap">BANSHU MEDAKA</span>
             </Link>
-            <div className="flex items-center gap-3 sm:gap-3.5 text-sm whitespace-nowrap">
+            <div className="flex items-center gap-2.5 sm:gap-3.5 text-sm whitespace-nowrap min-w-0">
               <Link href="/oripa" className="text-muted hover:text-foreground font-bold">くじ</Link>
               <Link href="/auctions" className="text-muted hover:text-foreground">競市</Link>
               <Link href="/zukan" className="text-muted hover:text-foreground hidden md:inline">図鑑</Link>
@@ -58,7 +58,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {isSeller && <Link href="/sell/dashboard" className="text-muted hover:text-foreground hidden md:inline">出品</Link>}
                   {user.role === "admin" && <Link href="/admin" className="text-muted hover:text-foreground hidden md:inline">管理</Link>}
                   <Link href="/mypage" className="btn btn-ghost btn-sm">
-                    マイページ{user.status === "pending" && user.role !== "admin" && <span className="badge badge-hot ml-1">承認待ち</span>}
+                    マイページ{user.status === "pending" && user.role !== "admin" && (
+                      <>
+                        {/* スマホ幅ではバッジが入りきらないので赤い点で示す（sm以上で文字バッジ） */}
+                        <span className="badge badge-hot ml-1 hidden sm:inline">承認待ち</span>
+                        <span className="sm:hidden text-urgent text-[10px] ml-0.5" aria-label="承認待ち" title="承認待ち">●</span>
+                      </>
+                    )}
                   </Link>
                 </>
               ) : (
